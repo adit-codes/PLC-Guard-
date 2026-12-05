@@ -1,4 +1,3 @@
-
 PROGRAM Stage2Test
 
 VAR
