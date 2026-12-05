@@ -1,5 +1,8 @@
+
 import StatCard from '../components/StatCard'
 import TankStatus from '../components/TankStatus'
+import PlantMap from '../components/PlantMap'
+
 import { dashboardStats } from '../data/dashboardStats'
 
 function Overview() {
@@ -10,7 +13,7 @@ function Overview() {
       <div className="dashboard-heading">
         <h2>Plant Overview</h2>
         <p>
-          Monitor your industrial tanks and their operational status.
+          Monitor your industrial tanks and their security status.
         </p>
       </div>
 
@@ -28,8 +31,14 @@ function Overview() {
         ))}
       </section>
 
-      {/* Tank status section */}
-      <TankStatus />
+      {/* Tank status + Plant map */}
+      <div className="overview-bottom">
+
+        <TankStatus />
+
+        <PlantMap />
+
+      </div>
 
     </div>
   )

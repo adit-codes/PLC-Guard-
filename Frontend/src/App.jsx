@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { LogOut } from 'lucide-react'
 
@@ -7,7 +8,6 @@ import Overview from './pages/Overview'
 import './App.css'
 
 function App() {
-
   const [activePage, setActivePage] = useState('Overview')
 
   return (
@@ -19,7 +19,7 @@ function App() {
         onNavigate={setActivePage}
       />
 
-      {/* Main content */}
+      {/* Main section */}
       <div className="main-container">
 
         {/* Header */}
@@ -48,6 +48,7 @@ function App() {
           {activePage !== 'Overview' && (
             <div className="welcome-panel">
               <h2>{activePage}</h2>
+
               <p>
                 This section will be developed in a later stage.
               </p>
@@ -57,6 +58,7 @@ function App() {
         </main>
 
       </div>
+
     </div>
   )
 }

@@ -32,9 +32,8 @@
 ================================= */
 
 .top-header {
-  min-height: 90px;
-  padding: 18px 32px;
-
+  min-height: 60px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -45,7 +44,7 @@
 
 .header-label {
   margin-bottom: 7px;
-
+  padding: 10px 0 0;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.7px;
@@ -89,7 +88,7 @@
 ================================= */
 
 .page-content {
-  padding: 32px;
+  padding: 15px 30px;
 }
 
 /* =================================
@@ -144,7 +143,7 @@
 ================================= */
 
 .dashboard-heading {
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .dashboard-heading h2 {
@@ -171,7 +170,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 /* =================================
@@ -188,5 +187,27 @@
   .stats-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+}
+
+.overview-bottom {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Tank status cards should stack vertically */
+.tank-status-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px) {
+  .overview-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .tank-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

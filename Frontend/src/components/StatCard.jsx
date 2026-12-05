@@ -38,10 +38,6 @@ function StatCard({ title, value, description, icon, color }) {
           {String(value).padStart(2, '0')}
         </h2>
 
-        <p className="stat-description">
-          {description}
-        </p>
-
       </div>
 
     </div>

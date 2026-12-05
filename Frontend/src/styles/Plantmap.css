@@ -1,0 +1,258 @@
+
+.plant-map-section {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Heading */
+
+.plant-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.plant-map-heading h3 {
+  font-size: 17px;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.plant-map-heading p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Live indicator */
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #34D399;
+  white-space: nowrap;
+}
+
+.live-indicator span {
+  width: 7px;
+  height: 7px;
+  background: #34D399;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #34D399;
+}
+
+/* Fixed map box */
+
+.geo-map {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  background: #101D2B;
+
+  /* Allows marker sizes to scale with map width */
+  container-type: inline-size;
+}
+
+/* Plant image fills the complete box */
+
+.plant-layout-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  object-fit: fill;
+  object-position: center;
+
+  z-index: 1;
+}
+
+/* Tank markers */
+
+.tank-marker {
+  position: absolute;
+
+  width: 100px;
+  height: 110px;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 5;
+
+  --ring-size: clamp(55px, 8.5cqw, 90px);
+}
+
+/* Tank status circle */
+
+.tank-ring {
+  position: absolute;
+
+  width: var(--ring-size);
+  height: var(--ring-size);
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 3px solid var(--marker-color);
+  border-radius: 50%;
+
+  background: color-mix(
+    in srgb,
+    var(--marker-color) 20%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 12px var(--marker-color),
+    inset 0 0 10px var(--marker-color);
+}
+
+/* Tank ID label */
+
+.tank-label {
+  position: absolute;
+
+  top: calc(50% + var(--ring-size) / 2 + 5px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  background: #0B1220;
+  color: #FFFFFF;
+
+  border: 1px solid var(--marker-color);
+
+  font-size: clamp(9px, 1.15cqw, 12px);
+  font-weight: 700;
+
+  white-space: nowrap;
+  z-index: 6;
+}
+
+/* Facility markers */
+
+.site-marker {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  transform: translate(-50%, -50%);
+
+  width: 110px;
+
+  z-index: 7;
+}
+
+.site-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  background: #0B1220;
+  border: 1px solid var(--accent-cyan);
+
+  color: var(--accent-cyan);
+
+  border-radius: 8px;
+  font-size: 20px;
+
+  box-shadow: 0 0 10px #22D3EE30;
+}
+
+.site-label {
+  padding: 5px 8px;
+
+  background: #0B1220;
+  color: #E2E8F0;
+
+  border: 1px solid #263449;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* Legend */
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+
+  padding: 13px 15px;
+  margin-top: 12px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+}
+
+.legend-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 10px;
+  color: #CBD5E1;
+}
+
+.legend-item span {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .geo-map {
+    height: 420px;
+  }
+
+  .plant-map-heading {
+    align-items: flex-start;
+  }
+
+  .map-legend {
+    gap: 10px;
+  }
+}
