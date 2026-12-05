@@ -1,44 +1,46 @@
 
 start: program
 
-program: "PROGRAM" NAME var_block statement* "END_PROGRAM"
+// Some existing source files omit the program identifier after PROGRAM.
+// Keep the identifier when present while accepting those anonymous programs.
+program: PROGRAM NAME? var_block statement* END_PROGRAM
 
-var_block: "VAR" declaration* "END_VAR"
+var_block: VAR declaration* END_VAR
 
 declaration: NAME ":" data_type initializer? ";"
 
 initializer: ":=" expression
 
-?data_type: "REAL"  -> real_type
-          | "LREAL" -> lreal_type
-          | "INT"   -> int_type
-          | "DINT"  -> dint_type
-          | "UINT"  -> uint_type
-          | "UDINT" -> udint_type
-          | "BOOL"  -> bool_type
-          | "BYTE"  -> byte_type
-          | "WORD"  -> word_type
-          | "DWORD" -> dword_type
-          | "TIME"  -> time_type
+?data_type: REAL  -> real_type
+          | LREAL -> lreal_type
+          | INT   -> int_type
+          | DINT  -> dint_type
+          | UINT  -> uint_type
+          | UDINT -> udint_type
+          | BOOL  -> bool_type
+          | BYTE  -> byte_type
+          | WORD  -> word_type
+          | DWORD -> dword_type
+          | TIME  -> time_type
 
 ?statement: if_statement
           | assignment
 
-if_statement: "IF" expression "THEN" statement* elsif_clause* else_clause? "END_IF" ";"
+if_statement: IF expression THEN statement* elsif_clause* else_clause? END_IF ";"
 
-elsif_clause: "ELSIF" expression "THEN" statement*
+elsif_clause: ELSIF expression THEN statement*
 
-else_clause: "ELSE" statement*
+else_clause: ELSE statement*
 
 assignment: NAME ":=" expression ";"
 
 ?expression: or_expr
 
-?or_expr: and_expr ("OR" and_expr)*
+?or_expr: and_expr (OR and_expr)*
 
-?and_expr: not_expr ("AND" not_expr)*
+?and_expr: not_expr (AND not_expr)*
 
-?not_expr: "NOT" not_expr
+?not_expr: NOT not_expr
          | comparison
 
 ?comparison: sum (COMP_OP sum)?
@@ -50,17 +52,48 @@ assignment: NAME ":=" expression ";"
 ?unary: ADD_OP unary
       | atom
 
-?atom: NAME           -> variable
-     | NUMBER         -> number
-     | "TRUE"         -> true
-     | "FALSE"        -> false
+?atom: NAME  -> variable
+     | NUMBER -> number
+     | TRUE   -> true
+     | FALSE  -> false
      | "(" expression ")"
+
+PROGRAM.2: "PROGRAM"
+END_PROGRAM.2: "END_PROGRAM"
+VAR.2: "VAR"
+END_VAR.2: "END_VAR"
+
+REAL.2: "REAL"
+LREAL.2: "LREAL"
+INT.2: "INT"
+DINT.2: "DINT"
+UINT.2: "UINT"
+UDINT.2: "UDINT"
+BOOL.2: "BOOL"
+BYTE.2: "BYTE"
+WORD.2: "WORD"
+DWORD.2: "DWORD"
+TIME.2: "TIME"
+
+IF.2: "IF"
+THEN.2: "THEN"
+ELSIF.2: "ELSIF"
+ELSE.2: "ELSE"
+END_IF.2: "END_IF"
+
+AND.2: "AND"
+OR.2: "OR"
+NOT.2: "NOT"
+
+TRUE.2: "TRUE"
+FALSE.2: "FALSE"
 
 COMP_OP: ">=" | "<=" | "<>" | ">" | "<" | "="
 ADD_OP: "+" | "-"
 MUL_OP: "*" | "/" | "MOD"
 
-NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+// Give reserved words precedence over identifiers in states where both fit.
+NAME.-1: /[a-zA-Z_][a-zA-Z0-9_]*/
 NUMBER: /[0-9]+(\.[0-9]+)?/
 
 %import common.WS
