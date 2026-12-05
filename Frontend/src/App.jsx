@@ -1,11 +1,8 @@
-
 import { useState } from 'react'
 import { LogOut } from 'lucide-react'
 
 import Sidebar from './components/Sidebar'
-import StatCard from './components/StatCard'
-
-import { dashboardStats } from './data/dashboardStats'
+import Overview from './pages/Overview'
 
 import './App.css'
 
@@ -22,7 +19,7 @@ function App() {
         onNavigate={setActivePage}
       />
 
-      {/* Main Container */}
+      {/* Main content */}
       <div className="main-container">
 
         {/* Header */}
@@ -43,46 +40,16 @@ function App() {
 
         </header>
 
-        {/* Dashboard Content */}
+        {/* Page content */}
         <main className="page-content">
 
-          {activePage === 'Overview' && (
-            <>
-
-              {/* Dashboard Heading */}
-              <div className="dashboard-heading">
-                <h2>Plant Overview</h2>
-                <p>
-                  Monitor your industrial tanks and
-                  their operational status.
-                </p>
-              </div>
-
-              {/* Statistics */}
-              <section className="stats-grid">
-
-                {dashboardStats.map((stat) => (
-                  <StatCard
-                    key={stat.id}
-                    title={stat.title}
-                    value={stat.value}
-                    description={stat.description}
-                    icon={stat.icon}
-                    color={stat.color}
-                  />
-                ))}
-
-              </section>
-
-            </>
-          )}
+          {activePage === 'Overview' && <Overview />}
 
           {activePage !== 'Overview' && (
             <div className="welcome-panel">
               <h2>{activePage}</h2>
               <p>
-                This section will be developed in a
-                later stage.
+                This section will be developed in a later stage.
               </p>
             </div>
           )}
@@ -90,7 +57,6 @@ function App() {
         </main>
 
       </div>
-
     </div>
   )
 }
