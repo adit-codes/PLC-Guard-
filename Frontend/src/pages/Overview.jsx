@@ -3,7 +3,7 @@ import StatCard from '../components/StatCard'
 import TankStatus from '../components/TankStatus'
 import PlantMap from '../components/PlantMap'
 
-import { dashboardStats } from '../data/dashboardStats'
+import { dashboardStats } from '../data/dashboardStats';
 
 function Overview() {
   return (
@@ -31,17 +31,15 @@ function Overview() {
         ))}
       </section>
 
-      {/* Tank status + Plant map */}
-      <div className="overview-bottom">
 
+      {/* Tank Security Status + Plant Map */}
+    <div className="overview-bottom">
         <TankStatus />
-
         <PlantMap />
-
-      </div>
+    </div>
 
     </div>
-  )
+  );
 }
 
 export default Overview

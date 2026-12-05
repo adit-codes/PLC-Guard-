@@ -1,9 +1,16 @@
+
+/* =================================
+   TANK SECURITY SECTION
+================================= */
+
 .tank-status-section {
-  margin-top: 30px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
 }
 
 .section-heading {
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 .section-heading h2 {
@@ -18,96 +25,171 @@
   color: var(--text-secondary);
 }
 
+/* =================================
+   VERTICAL STATUS LIST
+================================= */
+
 .tank-status-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
+/* =================================
+   STATUS CARD
+================================= */
+
 .status-card {
-  padding: 16px;
+  width: 100%;
   min-width: 0;
+  padding: 12px 14px;
+
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  transition: border-color 0.2s ease;
 }
 
 .status-card:hover {
-  transform: translateY(-3px);
+  border-color: var(--accent-cyan-dark);
 }
 
-.status-card-top {
+/* =================================
+   CATEGORY HEADER
+================================= */
+
+.status-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 17px;
+  gap: 10px;
+  margin-bottom: 5px;
 }
 
-.status-icon {
+.status-category {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 9px;
+  min-width: 0;
 }
 
-.status-count {
-  font-size: 22px;
+.status-category h3 {
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
-.status-card h3 {
-  margin-bottom: 7px;
-  font-size: 14px;
+.status-count {
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
-.status-card p {
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
+/* =================================
+   CATEGORY COLOURS
+================================= */
 
-.status-card.critical .status-icon {
+.status-card.critical .status-category svg {
   color: var(--status-critical);
 }
 
-.status-card.high .status-icon {
+.status-card.high .status-category svg {
   color: var(--status-high);
 }
 
-.status-card.medium .status-icon {
+.status-card.medium .status-category svg {
   color: var(--status-medium);
 }
 
-.status-card.low .status-icon {
+.status-card.low .status-category svg {
   color: var(--status-low);
 }
 
-.status-card.safe .status-icon {
+.status-card.safe .status-category svg {
   color: var(--accent-cyan);
 }
 
-.status-card.critical:hover { border-color: var(--status-critical); }
-.status-card.high:hover { border-color: var(--status-high); }
-.status-card.medium:hover { border-color: var(--status-medium); }
-.status-card.low:hover { border-color: var(--status-low); }
-.status-card.safe:hover { border-color: var(--accent-cyan); }
+/* =================================
+   DESCRIPTION
+================================= */
 
-@media (max-width: 1100px) {
-  .tank-status-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.status-description {
+  margin-bottom: 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
 }
 
-@media (max-width: 700px) {
-  .tank-status-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* =================================
+   INDIVIDUAL TANK ROWS
+================================= */
+
+.status-tank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-@media (max-width: 450px) {
-  .tank-status-grid {
-    grid-template-columns: 1fr;
+.status-tank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 7px 9px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.tank-id {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* =================================
+   ANALYSE BUTTON
+================================= */
+
+.analyse-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  background: transparent;
+  border: 1px solid var(--accent-cyan-dark);
+  border-radius: 5px;
+
+  color: var(--accent-cyan);
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.analyse-button:hover {
+  background: #083344;
+  border-color: var(--accent-cyan);
+}
+
+.analyse-button span {
+  font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .status-card {
+    padding: 11px;
   }
 }

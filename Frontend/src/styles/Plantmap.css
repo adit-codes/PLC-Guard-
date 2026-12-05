@@ -89,13 +89,13 @@
   position: absolute;
 
   width: 100px;
-  height: 110px;
+  height: 100px;
 
   transform: translate(-50%, -50%);
 
   z-index: 5;
 
-  --ring-size: clamp(55px, 8.5cqw, 90px);
+  --ring-size: clamp(50px, 8.5cqw, 50px);
 }
 
 /* Tank status circle */
@@ -116,7 +116,7 @@
 
   background: color-mix(
     in srgb,
-    var(--marker-color) 20%,
+    var(--marker-color) 30%,
     transparent
   );
 

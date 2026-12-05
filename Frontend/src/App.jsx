@@ -38,7 +38,7 @@ function App() {
               INDUSTRIAL SECURITY MONITORING
             </p>
 
-            <h1>{analysisTank ? 'Analysis' : activePage}</h1>
+            <h1>{activePage}</h1>
           </div>
 
           <button className="logout-button">

@@ -10,13 +10,13 @@ const tanks = [
   { id: '5002', x: 83, y: 164, status: 'safe', level: '45%' },
 
   // Upper right
-  { id: '5003', x: 285, y: 65, status: 'medium', level: '75%' },
-  { id: '5004', x: 321, y: 65, status: 'low', level: '20%' },
-  { id: '5006', x: 354, y: 65, status: 'no-change', level: '60%' },
+  { id: '5003', x: 285, y: 70, status: 'medium', level: '75%' },
+  { id: '5004', x: 319, y: 70, status: 'low', level: '20%' },
+  { id: '5006', x: 354, y: 70, status: 'no-change', level: '60%' },
 
   // Lower right
-  { id: '5005', x: 282, y: 174, status: 'high', level: '85%' },
-  { id: '5007', x: 320, y: 174, status: 'safe', level: '50%' },
+  { id: '5005', x: 282, y: 176, status: 'high', level: '85%' },
+  { id: '5007', x: 319, y: 176, status: 'safe', level: '50%' },
 ];
 
 const statusColors = {
