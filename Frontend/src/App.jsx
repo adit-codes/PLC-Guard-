@@ -29,7 +29,6 @@ function App() {
             <p className="header-label">
               INDUSTRIAL SECURITY MONITORING
             </p>
-
             <h1>{activePage}</h1>
           </div>
 
