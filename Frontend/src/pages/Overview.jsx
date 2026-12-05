@@ -1,10 +1,11 @@
+
 import StatCard from '../components/StatCard'
 import TankStatus from '../components/TankStatus'
 import PlantMap from '../components/PlantMap'
 
 import { dashboardStats } from '../data/dashboardStats'
 
-function Overview({ onAnalyse }) {
+function Overview() {
   return (
     <div className="overview-page">
 
@@ -14,24 +15,6 @@ function Overview({ onAnalyse }) {
         <p>
           Monitor your industrial tanks and their security status.
         </p>
-
-        {/* TEMPORARY: remove once TankStatus has its own Analyse button */}
-        <button
-          type="button"
-          onClick={() => onAnalyse('5001')}
-          style={{
-            marginTop: 12,
-            padding: '8px 16px',
-            background: 'var(--accent-primary)',
-            color: 'var(--bg-primary)',
-            border: 0,
-            borderRadius: 7,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          Analyse Tank 5001
-        </button>
       </div>
 
       {/* Statistics */}
