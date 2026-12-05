@@ -283,3 +283,13 @@
 .revert-button { background: var(--accent-primary); border: 1px solid var(--accent-primary); color: var(--bg-primary); font-weight: 600; }
 .accept-button { background: transparent; border: 1px solid #F08A80; color: #F08A80; }
 .success-message { color: #8FCB8A; font-weight: 600; }
+
+/* ===== Analysis timer ===== */
+.analysis-page .status-title { margin: 0; }
+.scan-timer { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 7px; font-variant-numeric: tabular-nums; }
+.scan-track, .scan-progress { fill: none; stroke-width: 5; }
+.scan-track { stroke: var(--border-color); }
+.scan-progress { stroke: var(--accent-primary); transition: stroke-dashoffset 0.3s linear; }
+.scan-timer text { fill: var(--text-primary); font-size: 16px; font-weight: 600; }
+.scan-label { color: var(--text-secondary); font-size: 13px; }
+.scan-value { color: var(--accent-primary); font-weight: 600; min-width: 100px; }
