@@ -1,9 +1,9 @@
-
 import { useState } from 'react'
 import { LogOut } from 'lucide-react'
 
 import Sidebar from './components/Sidebar'
 import Overview from './pages/Overview'
+import TankDetails from './pages/TankDetails'
 
 import './App.css'
 
@@ -45,7 +45,9 @@ function App() {
 
           {activePage === 'Overview' && <Overview />}
 
-          {activePage !== 'Overview' && (
+          {activePage === 'Tank Details' && <TankDetails />}
+
+          {activePage !== 'Overview' && activePage !== 'Tank Details' && (
             <div className="welcome-panel">
               <h2>{activePage}</h2>
 
