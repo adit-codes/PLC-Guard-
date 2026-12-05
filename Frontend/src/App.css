@@ -1,3 +1,12 @@
+:root {
+  --bg-primary: #111010;
+  --bg-secondary: #171515;
+  --bg-card: #1E1B1A;
+  --text-primary: #F2EFE9;
+  --text-secondary: #A69F95;
+  --accent-primary: #C8A96E;
+  --border-color: #2E2927;
+}
 
 /* =================================
    MAIN APPLICATION LAYOUT
@@ -41,7 +50,7 @@
   font-weight: 600;
   letter-spacing: 1.7px;
 
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
 }
 
 .top-header h1 {
