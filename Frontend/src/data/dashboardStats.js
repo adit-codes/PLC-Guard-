@@ -3,7 +3,7 @@ export const dashboardStats = [
   {
     id: 1,
     title: 'Total Tanks',
-    value: 5,
+    value: 7,
     description: 'Registered tanks',
     icon: 'database',
     color: 'cyan',
@@ -19,7 +19,7 @@ export const dashboardStats = [
   {
     id: 3,
     title: 'Tanks in Repair',
-    value: 0,
+    value: 4,
     description: 'Under maintenance',
     icon: 'wrench',
     color: 'yellow',

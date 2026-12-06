@@ -83,11 +83,13 @@ function TwinTank({ title, data, danger }) {
   )
 }
 
-function DigitalTwin({ trusted, incoming }) {
+function DigitalTwin({ trusted, incoming, danger = true }) {
   return (
     <div className="twin-grid">
       <TwinTank title="With trusted code" data={trusted} />
-      <TwinTank title="With incoming code" data={incoming} danger />
+      {incoming && (
+        <TwinTank title="With incoming code" data={incoming} danger={danger} />
+      )}
     </div>
   )
 }

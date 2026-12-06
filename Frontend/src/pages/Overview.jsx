@@ -1,11 +1,10 @@
-
 import StatCard from '../components/StatCard'
 import TankStatus from '../components/TankStatus'
 import PlantMap from '../components/PlantMap'
 
 import { dashboardStats } from '../data/dashboardStats';
 
-function Overview() {
+function Overview({ onAnalyse }) {
   return (
     <div className="overview-page">
 
@@ -26,8 +25,8 @@ function Overview() {
 
       {/* Tank Security Status + Plant Map */}
     <div className="overview-bottom">
-        <TankStatus />
-        <PlantMap />
+        <TankStatus onAnalyse={onAnalyse} />
+        <PlantMap onAnalyse={onAnalyse} />
     </div>
 
     </div>
