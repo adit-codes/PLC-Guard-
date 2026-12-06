@@ -11,7 +11,7 @@ PROGRAM WaterTank
     pump := TRUE;
   END_IF;
 
-  (* Safety rule 1: stop the pump when the tank is nearly full *)
+  (* Safety rule ONE: stop the pump when the tank is nearly full *)
   IF tank_level > 90 THEN
     pump := FALSE;
   END_IF;
