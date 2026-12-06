@@ -17,16 +17,16 @@
 .twin-tank figcaption { margin-bottom: 10px; color: var(--text-primary); }
 .twin-level { color: var(--text-primary); font-weight: 600; }
 .decision-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-.revert-button { background: var(--accent-primary); border: 1px solid var(--accent-primary); color: var(--bg-primary); font-weight: 600; }
-.accept-button { background: transparent; border: 1px solid #F08A80; color: #F08A80; }
+.revert-button { background: #E0C285; border: 1px solid #E0C285; color: #111010; font-weight: 700; }
+.revert-button:hover { background: #EBD29C; }
 .success-message { color: #8FCB8A; font-weight: 600; }
 
 /* ===== Analysis timer ===== */
 .analysis-page .status-title { margin: 0; }
 .scan-timer { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 7px; font-variant-numeric: tabular-nums; }
-.scan-track, .scan-progress { fill: none; stroke-width: 5; }
-.scan-track { stroke: var(--border-color); }
-.scan-progress { stroke: var(--accent-primary); transition: stroke-dashoffset 0.3s linear; }
+.scan-track, .scan-progress { fill: none !important; stroke-width: 5; }
+.scan-track { stroke: #4A423D !important; }
+.scan-progress { stroke: #C8A96E !important; stroke-linecap: round; transition: stroke-dashoffset 0.3s linear; }
 .scan-timer text { fill: var(--text-primary); font-size: 16px; font-weight: 600; }
 .scan-label { color: var(--text-secondary); font-size: 13px; }
 .scan-value { color: var(--accent-primary); font-weight: 600; min-width: 100px; }
