@@ -7,7 +7,7 @@ const MAP_HEIGHT = 222;
 const tanks = [
   // Left side
   { id: '5001', x: 40, y: 164, status: 'critical', level: '95%' },
-  { id: '5002', x: 83, y: 164, status: 'safe', level: '45%' },
+  { id: '5002', x: 83, y: 164, status: 'no-change', level: '45%' },
 
   // Upper right
   { id: '5003', x: 285, y: 70, status: 'medium', level: '75%' },
@@ -16,7 +16,7 @@ const tanks = [
 
   // Lower right
   { id: '5005', x: 282, y: 176, status: 'high', level: '85%' },
-  { id: '5007', x: 319, y: 176, status: 'safe', level: '50%' },
+  { id: '5007', x: 319, y: 176, status: 'no-change', level: '50%' },
 ];
 
 const statusColors = {
@@ -24,8 +24,7 @@ const statusColors = {
   high: '#F97316',
   medium: '#FBBF24',
   low: '#84CC16',
-  safe: '#34D399',
-  'no-change': '#22D3EE',
+  'no-change': '#22D3EE'
 };
 
 const facilities = [

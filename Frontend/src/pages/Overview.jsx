@@ -9,14 +9,6 @@ function Overview() {
   return (
     <div className="overview-page">
 
-      {/* Dashboard heading */}
-      <div className="dashboard-heading">
-        <h2>Plant Overview</h2>
-        <p>
-          Monitor your industrial tanks and their security status.
-        </p>
-      </div>
-
       {/* Statistics */}
       <section className="stats-grid">
         {dashboardStats.map((stat) => (

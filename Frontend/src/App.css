@@ -400,10 +400,10 @@
 /* ===== Bigger text on Tank Details ===== */
 .tank-details-page { font-size: 19px; }
 .tank-details-page .dashboard-heading p { font-size: 16px; }
-.tank-search { font-size: 19px; }
-.tank-row { font-size: 18px; padding: 14px 12px; grid-template-columns: 70px 1fr auto; }
+.tank-search { font-size: 15px; }
+.tank-row { font-size: 15px; padding: 14px 12px; grid-template-columns: 70px 1fr auto; }
 .tank-place { font-size: 15px; }
-.tank-info { font-size: 19px; }
+.tank-info { font-size: 13px; }
 .tank-info h3 { font-size: 20px; }
 .update-button { font-size: 16px; }
 label.update-button {

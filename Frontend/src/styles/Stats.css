@@ -9,7 +9,7 @@
   align-items: center;
   gap: 14px;
 
-  min-height: 75px;
+  min-height: 70px;
   padding: 0 35px;
 
   background: var(--bg-card);
@@ -29,8 +29,8 @@
 ================================= */
 
 .stat-icon {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 
   display: flex;

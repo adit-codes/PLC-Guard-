@@ -25,7 +25,7 @@ function Sidebar({ activePage, onNavigate }) {
       icon: PlusSquare,
     },
     {
-      name: 'Audit & Logs',
+      name: 'Audit & Log',
       icon: ClipboardList,
     },
   ]
