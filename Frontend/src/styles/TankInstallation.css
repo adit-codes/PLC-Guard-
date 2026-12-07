@@ -1,0 +1,212 @@
+
+.installation-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.installation-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.installation-heading p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.installation-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-cyan-dark);
+  border-radius: 6px;
+  color: var(--accent-cyan);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.installation-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.form-section {
+  padding-bottom: 23px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.form-section h3 {
+  color: var(--text-primary);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.form-section > p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.installation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.form-field input:focus {
+  border-color: var(--accent-cyan);
+}
+
+.form-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.code-upload {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--accent-cyan-dark);
+  border-radius: 8px;
+  color: var(--accent-cyan);
+  cursor: pointer;
+  text-align: center;
+}
+
+.code-upload span {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.code-upload small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.code-upload input {
+  display: none;
+}
+
+.remove-file {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  color: var(--status-critical);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.installation-error,
+.installation-success {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.installation-error {
+  color: var(--status-critical);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.installation-success {
+  color: var(--status-low);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.installation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancel-install,
+.install-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-install {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.install-button {
+  background: var(--accent-cyan-dark);
+  border: 1px solid var(--accent-cyan-dark);
+  color: #fff;
+}
+
+.install-button:hover {
+  background: var(--accent-cyan);
+  color: #0B1220;
+}
+
+@media (max-width: 650px) {
+  .installation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .installation-form {
+    padding: 16px;
+  }
+
+  .installation-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

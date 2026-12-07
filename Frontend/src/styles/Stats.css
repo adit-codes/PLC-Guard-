@@ -5,18 +5,18 @@
 
 .stat-card {
   display: flex;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
 
-  min-height: 105px;
-  padding: 14px 18px;
-  gap: 12px;
+  min-height: 70px;
+  padding: 0 35px;
 
-  background-color: var(--bg-card);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
 
-  transition: border-color 0.2s ease,
-              transform 0.2s ease;
+  transition: all 0.2s ease-in-out;
 }
 
 .stat-card:hover {
@@ -29,8 +29,8 @@
 ================================= */
 
 .stat-icon {
-  width: 46px;
-  height: 46px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 
   display: flex;
@@ -62,31 +62,29 @@
 ================================= */
 
 .stat-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
+  flex: 1;
 }
 
 .stat-title {
-  margin-bottom: 10px;
-
+  margin-bottom: 0;
   font-size: 13px;
   font-weight: 500;
-
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .stat-value {
-  margin-bottom: 7px;
-
-  font-size: 30px;
+  margin-bottom: 0;
+  font-size: 23px;
   font-weight: 700;
-
   color: var(--text-primary);
 }
 
-.stat-description {
-  font-size: 11px;
-  color: var(--text-muted);
-}
 
 /* =================================
    RESPONSIVE DESIGN

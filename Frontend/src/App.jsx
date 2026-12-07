@@ -3,29 +3,44 @@ import { useState } from 'react'
 import { LogOut } from 'lucide-react'
 
 import Sidebar from './components/Sidebar'
-import StatCard from './components/StatCard'
+import Overview from './pages/Overview'
+import TankDetails from './pages/TankDetails'
+import Analysis from './pages/Analysis'
+import TankInstallation from './pages/TankInstallation'
+import AuditLog from './pages/AuditLog'
+import Settings from './pages/Settings'
 
-import { dashboardStats } from './data/dashboardStats'
+import { tanks as initialTanks } from './data/tanks'
 
 import './App.css'
 
 function App() {
-
   const [activePage, setActivePage] = useState('Overview')
+  const [analysisTank, setAnalysisTank] = useState(null)
+
+  const [installedTanks, setInstalledTanks] = useState(initialTanks)
+
+  function navigate(page) {
+    setAnalysisTank(null)
+    setActivePage(page)
+  }
+
+  function handleInstallTank(newTank, codeFile) {
+    setInstalledTanks(prev => [...prev, newTank])
+
+    console.log('PLC code selected:', codeFile.name)
+  }
 
   return (
     <div className="app-layout">
 
-      {/* Sidebar */}
       <Sidebar
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={navigate}
       />
 
-      {/* Main Container */}
       <div className="main-container">
 
-        {/* Header */}
         <header className="top-header">
 
           <div>
@@ -33,7 +48,13 @@ function App() {
               INDUSTRIAL SECURITY MONITORING
             </p>
 
-            <h1>{activePage}</h1>
+            <h1>
+              {activePage === 'Overview'
+                ? 'Plant Overview'
+                : analysisTank
+                  ? `Tank ${analysisTank} Analysis`
+                  : activePage}
+            </h1>
           </div>
 
           <button className="logout-button">
@@ -43,48 +64,53 @@ function App() {
 
         </header>
 
-        {/* Dashboard Content */}
         <main className="page-content">
 
-          {activePage === 'Overview' && (
-            <>
+          {analysisTank ? (
 
-              {/* Dashboard Heading */}
-              <div className="dashboard-heading">
-                <h2>Plant Overview</h2>
-                <p>
-                  Monitor your industrial tanks and
-                  their operational status.
-                </p>
-              </div>
+            <Analysis
+              tankId={analysisTank}
+              onBack={() => setAnalysisTank(null)}
+            />
 
-              {/* Statistics */}
-              <section className="stats-grid">
+          ) : activePage === 'Overview' ? (
 
-                {dashboardStats.map((stat) => (
-                  <StatCard
-                    key={stat.id}
-                    title={stat.title}
-                    value={stat.value}
-                    description={stat.description}
-                    icon={stat.icon}
-                    color={stat.color}
-                  />
-                ))}
+            <Overview
+              onAnalyse={setAnalysisTank}
+              tanks={installedTanks}
+            />
 
-              </section>
+          ) : activePage === 'Tank Details' ? (
 
-            </>
-          )}
+            <TankDetails
+              tanks={installedTanks}
+              setTanks={setInstalledTanks}
+            />
 
-          {activePage !== 'Overview' && (
+          ) : activePage === 'Tank Installation' ? (
+
+            <TankInstallation
+              tanks={installedTanks}
+              onInstall={handleInstallTank}
+            />
+
+          ) : activePage === 'Audit & Log' ? (
+
+            <AuditLog />
+
+          ) : activePage === 'Settings' ? (
+
+            <Settings />
+          
+          ) : (
+
             <div className="welcome-panel">
               <h2>{activePage}</h2>
               <p>
-                This section will be developed in a
-                later stage.
+                This section will be developed in a later stage.
               </p>
             </div>
+
           )}
 
         </main>
