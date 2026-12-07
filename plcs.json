@@ -1,0 +1,16 @@
+{
+  "PLC-1": {
+    "type": "openplc",
+    "description": "Water tank on OpenPLC (Docker)",
+    "container": "openplc",
+    "host": "localhost",
+    "modbus_port": 502,
+    "timeout": 3.0,
+    "tags": {
+      "tank_level": "%MW0",
+      "pump": "%QX0.0",
+      "outlet_valve": "%QX0.1",
+      "alarm_light": "%QX0.2"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+
+/* =================================
+   1. GLOBAL DESIGN VARIABLES
+================================= */
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+
+  /* Background colours */
+  --bg-primary: #0B1220;
+  --bg-secondary: #111C2E;
+  --bg-card: #172235;
+  --bg-hover: #1E2D43;
+
+  /* Accent colours */
+  --accent-cyan: #22D3EE;
+  --accent-cyan-dark: #0891B2;
+
+  /* Status colours */
+  --status-critical: #EF4444;
+  --status-high: #F97316;
+  --status-medium: #FBBF24;
+  --status-low: #34D399;
+
+  /* Text colours */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Borders */
+  --border-color: #263449;
+
+  /* Common properties */
+  --radius: 10px;
+}
+
+/* =================================
+   2. RESET DEFAULT BROWSER STYLES
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   3. BODY STYLING
+================================= */
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* =================================
+   4. ROOT ELEMENT
+================================= */
+
+#root {
+  min-height: 100vh;
+}
+
+/* =================================
+   5. COMMON ELEMENTS
+================================= */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

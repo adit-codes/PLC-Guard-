@@ -1,5 +1,5 @@
 """Watch every PLC:   python3 -m fetcher
-Prints a line per PLC every 30 seconds, and shouts when a program changes or a PLC goes silent."""
+Prints a line per PLC every 30 seconds and submits each successful source to the backend."""
 import json
 import os
 import time
@@ -15,7 +15,7 @@ BACKEND_TIMEOUT_SECONDS = 10
 
 def send_to_backend(source_code: str, plc_name: str) -> None:
     """POST freshly fetched ST source; keep polling if the backend is unavailable."""
-    payload = json.dumps({"source_code": source_code}).encode("utf-8")
+    payload = json.dumps({"source_code": source_code, "plc": plc_name}).encode("utf-8")
     request = Request(
         f"{BACKEND_URL}/api/program",
         data=payload,

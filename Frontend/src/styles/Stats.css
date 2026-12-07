@@ -1,0 +1,114 @@
+
+/* =================================
+   STAT CARD
+================================= */
+
+.stat-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 70px;
+  padding: 0 35px;
+
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+
+  transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+  border-color: var(--accent-cyan-dark);
+  transform: translateY(-3px);
+}
+
+/* =================================
+   ICON CONTAINER
+================================= */
+
+.stat-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+}
+
+/* Individual icon colours */
+
+.stat-icon.cyan {
+  color: #22D3EE;
+  background-color: #083344;
+}
+
+.stat-icon.green {
+  color: #34D399;
+  background-color: #064E3B;
+}
+
+.stat-icon.yellow {
+  color: #FBBF24;
+  background-color: #422006;
+}
+
+/* =================================
+   CARD INFORMATION
+================================= */
+
+.stat-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.stat-title {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.stat-value {
+  margin-bottom: 0;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .stat-card {
+    padding: 16px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stat-card {
+    min-height: 120px;
+    padding: 14px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+}

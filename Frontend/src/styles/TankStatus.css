@@ -1,0 +1,195 @@
+
+/* =================================
+   TANK SECURITY SECTION
+================================= */
+
+.tank-status-section {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.section-heading {
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  margin-bottom: 7px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* =================================
+   VERTICAL STATUS LIST
+================================= */
+
+.tank-status-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =================================
+   STATUS CARD
+================================= */
+
+.status-card {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+
+  transition: border-color 0.2s ease;
+}
+
+.status-card:hover {
+  border-color: var(--accent-cyan-dark);
+}
+
+/* =================================
+   CATEGORY HEADER
+================================= */
+
+.status-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.status-category {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.status-category h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.status-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* =================================
+   CATEGORY COLOURS
+================================= */
+
+.status-card.critical .status-category svg {
+  color: var(--status-critical);
+}
+
+.status-card.high .status-category svg {
+  color: var(--status-high);
+}
+
+.status-card.medium .status-category svg {
+  color: var(--status-medium);
+}
+
+.status-card.low .status-category svg {
+  color: var(--status-low);
+}
+
+.status-card.safe .status-category svg {
+  color: var(--accent-cyan);
+}
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.status-description {
+  margin-bottom: 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* =================================
+   INDIVIDUAL TANK ROWS
+================================= */
+
+.status-tank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.status-tank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 7px 9px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.tank-id {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* =================================
+   ANALYSE BUTTON
+================================= */
+
+.analyse-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  background: transparent;
+  border: 1px solid var(--accent-cyan-dark);
+  border-radius: 5px;
+
+  color: var(--accent-cyan);
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.analyse-button:hover {
+  background: #083344;
+  border-color: var(--accent-cyan);
+}
+
+.analyse-button span {
+  font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .status-card {
+    padding: 11px;
+  }
+}

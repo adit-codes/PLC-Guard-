@@ -1,0 +1,188 @@
+
+/* =================================
+   SIDEBAR CONTAINER
+================================= */
+
+.sidebar {
+  width: 240px;
+  min-width: 150px;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 15px 15px;
+
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+}
+
+/* =================================
+   BRANDING
+================================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 5px 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--accent-cyan);
+  background-color: #083344;
+  border-radius: 10px;
+}
+
+.sidebar-brand h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-primary);
+}
+
+.sidebar-brand p {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--accent-cyan);
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.sidebar-navigation {
+  padding-top: 28px;
+}
+
+.sidebar-label {
+  padding: 0 10px;
+  margin-bottom: 14px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: var(--text-muted);
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 12px;
+  margin-bottom: 7px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: #083344;
+  border-color: #155E75;
+  color: var(--accent-cyan);
+}
+
+.nav-item.active svg {
+  color: var(--accent-cyan);
+}
+
+/* =================================
+   BOTTOM SECTION
+================================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 20px 10px 0;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.footer-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background-color: var(--status-low);
+}
+
+/* =================================
+   RESPONSIVE SIDEBAR
+================================= */
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    width: 70px;
+    min-width: 70px;
+    padding: 20px 9px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0 0 22px;
+  }
+
+  .sidebar-brand > div:last-child,
+  .sidebar-label,
+  .nav-item span,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+}

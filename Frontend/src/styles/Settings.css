@@ -1,0 +1,184 @@
+
+.settings-page {
+  width: 100%;
+  max-width: 950px;
+}
+
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.setting-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 85px;
+  padding: 16px 19px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.setting-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.setting-icon.cyan {
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.setting-icon.blue {
+  color: #60A5FA;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.setting-icon.orange {
+  color: var(--status-high);
+  background: rgba(249, 115, 22, 0.12);
+}
+
+.setting-icon.purple {
+  color: #A78BFA;
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.setting-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-info h3 {
+  color: var(--text-primary);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.setting-info p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.setting-toggle {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 23px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.setting-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  transition: 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  left: 3px;
+  top: 3px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.setting-toggle input:checked + .toggle-slider {
+  background: var(--accent-cyan-dark);
+  border-color: var(--accent-cyan);
+}
+
+.setting-toggle input:checked + .toggle-slider::before {
+  transform: translateX(19px);
+  background: white;
+}
+
+.setting-select {
+  min-width: 125px;
+  padding: 9px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.setting-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+.setting-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.settings-message {
+  color: var(--status-low);
+  font-size: 12px;
+}
+
+.save-settings-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  background: var(--accent-cyan-dark);
+  border: 1px solid var(--accent-cyan-dark);
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-settings-button:hover {
+  background: var(--accent-cyan);
+  color: #0B1220;
+}
+
+@media (max-width: 600px) {
+  .setting-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .setting-info p {
+    font-size: 10px;
+  }
+
+  .setting-select {
+    min-width: 100px;
+  }
+}
