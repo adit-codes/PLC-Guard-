@@ -6,8 +6,9 @@ import networkx as nx
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
-from plc.parser import parse_plc_file
+from plc.parser import parse_plc_file, parse_plc_source
 
 from analysis.compare import compare_programs
 from analysis.ast_graph import (
@@ -114,6 +115,25 @@ def health_check():
 # --------------------------------------------------
 # PLC CODE ANALYSIS
 # --------------------------------------------------
+
+class ProgramSource(BaseModel):
+    source_code: str
+
+
+@app.post("/api/program")
+async def receive_active_program(program: ProgramSource):
+    """Parse one active ST program received from the fetcher."""
+    if not program.source_code.strip():
+        raise HTTPException(status_code=400, detail="ST source must not be empty.")
+    if len(program.source_code.encode("utf-8")) > 1_000_000:
+        raise HTTPException(status_code=413, detail="ST source exceeds the 1 MB limit.")
+
+    try:
+        syntax_tree = parse_plc_source(program.source_code, source_name="active_program.st")
+    except Exception as error:
+        raise HTTPException(status_code=422, detail=f"ST parsing failed: {error}") from error
+
+    return {"status": "success", "parsed": True, "root": str(syntax_tree.data)}
 
 @app.post("/api/analyze")
 async def analyze_plc_programs(

@@ -1,5 +1,7 @@
 
-start: program
+// Keep the executable program separate from optional OpenPLC deployment
+// configuration. Analysis consumers find the program under start.children[0].
+start: program configuration?
 
 // Some existing source files omit the program identifier after PROGRAM.
 // Keep the identifier when present while accepting those anonymous programs.
@@ -7,7 +9,25 @@ program: PROGRAM NAME? var_block statement* END_PROGRAM
 
 var_block: VAR declaration* END_VAR
 
-declaration: NAME ":" data_type initializer? ";"
+// OpenPLC variable locations are metadata on declarations, not statements.
+declaration: NAME (AT PLC_ADDRESS)? ":" data_type initializer? ";"
+
+configuration: CONFIGURATION NAME resource+ END_CONFIGURATION
+
+resource: RESOURCE NAME ON NAME resource_element* END_RESOURCE
+
+?resource_element: task
+                 | program_instance
+
+task: TASK NAME "(" task_parameter ("," task_parameter)* ")" ";"
+
+task_parameter: NAME ":=" config_value
+
+?config_value: TIME_LITERAL
+             | NUMBER
+             | NAME
+
+program_instance: PROGRAM NAME WITH NAME ":" NAME ";"
 
 initializer: ":=" expression
 
@@ -62,6 +82,15 @@ PROGRAM.2: "PROGRAM"
 END_PROGRAM.2: "END_PROGRAM"
 VAR.2: "VAR"
 END_VAR.2: "END_VAR"
+AT.2: "AT"
+
+CONFIGURATION.2: "CONFIGURATION"
+END_CONFIGURATION.2: "END_CONFIGURATION"
+RESOURCE.2: "RESOURCE"
+END_RESOURCE.2: "END_RESOURCE"
+ON.2: "ON"
+TASK.2: "TASK"
+WITH.2: "WITH"
 
 REAL.2: "REAL"
 LREAL.2: "LREAL"
@@ -74,6 +103,8 @@ BYTE.2: "BYTE"
 WORD.2: "WORD"
 DWORD.2: "DWORD"
 TIME.2: "TIME"
+TIME_LITERAL.2: /T#[0-9]+(ms|s|m|h)/
+PLC_ADDRESS.2: /%(?:MW[0-9]+|QX[0-9]+\.[0-9]+)/
 
 IF.2: "IF"
 THEN.2: "THEN"

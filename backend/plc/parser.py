@@ -37,6 +37,14 @@ def parse_plc_file(file_path):
     with open(file_path, "r", encoding="utf-8") as file:
         source_code = file.read()
 
+    return parse_plc_source(source_code, source_name=file_path.name)
+
+
+def parse_plc_source(source_code, source_name="<source>"):
+    """Parse Structured Text supplied directly as a string."""
+    if not isinstance(source_code, str) or not source_code.strip():
+        raise ValueError("PLC source must be a non-empty string")
+
     source_code = remove_comments(source_code)
 
     try:
@@ -44,13 +52,13 @@ def parse_plc_file(file_path):
         return syntax_tree
 
     except UnexpectedInput as error:
-        print(f"\nParsing failed: {file_path.name}")
+        print(f"\nParsing failed: {source_name}")
         print(f"Line: {error.line}, Column: {error.column}")
         print(error.get_context(source_code))
         raise
 
     except Exception as error:
-        print(f"\nParsing failed: {file_path.name}")
+        print(f"\nParsing failed: {source_name}")
         print(error)
         raise
 
