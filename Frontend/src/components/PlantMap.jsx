@@ -1,5 +1,5 @@
 
-import '../styles/PlantMap.css';
+import '../styles/Plantmap.css';
 
 const MAP_WIDTH = 427;
 const MAP_HEIGHT = 222;
