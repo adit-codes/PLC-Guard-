@@ -21,6 +21,7 @@ import { apiRequest } from './api'
 import './App.css'
 
 const ANALYSIS_REFRESH_MS = 5000
+const REAL_PLC_KEY = 'plc1'
 
 function App() {
   const [activePage, setActivePage] = useState('Overview')
@@ -34,11 +35,12 @@ function App() {
     installedTanks.map(tank => tank.plc?.trim()).filter(Boolean),
   )].sort()
   const monitoredPlcSet = JSON.stringify(monitoredPlcs)
+  const analysisPlcs = monitoredPlcs.filter(plc => normalizePlcId(plc) === REAL_PLC_KEY)
 
   useEffect(() => {
     let active = true
     let refreshTimer
-    const plcsToRefresh = JSON.parse(monitoredPlcSet)
+    const plcsToRefresh = analysisPlcs
 
     async function refreshAnalyses() {
       const results = await Promise.all(plcsToRefresh.map(async plc => {

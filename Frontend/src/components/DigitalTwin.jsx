@@ -1,9 +1,10 @@
+
 import { useEffect, useRef } from 'react'
 import Plotly from 'plotly.js-dist-min'
 
 const angles = Array.from({ length: 49 }, (_, i) => (i / 48) * 2 * Math.PI)
 
-// Builds one circle for each [radius, height] pair and joins them into a surface
+// Builds one circle for each [radius, height] pair.
 function surface(rings, color, opacity) {
   return {
     type: 'surface',
@@ -34,17 +35,20 @@ function TwinTank({ title, data, danger }) {
 
   useEffect(() => {
     const node = plotRef.current
-    const level = data.level
+    if (!node) return
+
+    const level = Math.max(0, Math.min(100, Number(data.level) || 0))
+
     const water = danger ? '#B4433A' : '#4F8FA8'
     const edge = danger ? '#F08A80' : '#A69F95'
     const hidden = { visible: false }
 
-    Plotly.newPlot(
+    Plotly.react(
       node,
       [
-        surface([[0.97, 0], [0.97, level]], water, 1), // water side
-        surface([[0, level], [0.97, level]], water, 1), // water top
-        surface([[1, 0], [1, 100]], edge, 0.18), // tank wall
+        surface([[0.97, 0], [0.97, level]], water, 1),
+        surface([[0, level], [0.97, level]], water, 1),
+        surface([[1, 0], [1, 100]], edge, 0.18),
         rim(0, edge),
         rim(100, edge),
       ],
@@ -65,20 +69,22 @@ function TwinTank({ title, data, danger }) {
       { displayModeBar: false, responsive: true, scrollZoom: false }
     )
 
-    return () => Plotly.purge(node)
+    return () => {
+      Plotly.purge(node)
+    }
   }, [data.level, danger])
 
   return (
     <figure className="twin-tank">
       <figcaption>{title}</figcaption>
+
       <div
         ref={plotRef}
         role="img"
         aria-label={`3D tank, ${data.level} percent full`}
       />
+
       <p className="twin-level">{data.level}% full</p>
-      <p>Inlet valve: {data.inlet}</p>
-      <p>Safety stop: {data.safetyStop}</p>
     </figure>
   )
 }
@@ -86,8 +92,16 @@ function TwinTank({ title, data, danger }) {
 function DigitalTwin({ trusted, incoming }) {
   return (
     <div className="twin-grid">
-      <TwinTank title="With trusted code" data={trusted} />
-      <TwinTank title="With incoming code" data={incoming} danger />
+      <TwinTank
+        title="With trusted code"
+        data={trusted}
+      />
+
+      <TwinTank
+        title="With incoming code"
+        data={incoming}
+        danger
+      />
     </div>
   )
 }
